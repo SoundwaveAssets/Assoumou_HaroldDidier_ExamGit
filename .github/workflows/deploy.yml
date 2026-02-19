@@ -1,0 +1,22 @@
+name: Deploy Automation
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Message de début
+        run: echo "Début du déploiement"
+
+      - name: Récupérer et afficher le secret
+        env:
+          MY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: echo "Le token de déploiement est $MY_TOKEN"
+
+      - name: Message de fin
+        run: echo "Déploiement terminé par Assoumou Aloo Harold Didier"
